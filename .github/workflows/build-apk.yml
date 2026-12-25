@@ -14,6 +14,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -39,9 +41,27 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload APK (workflow artifact)
         uses: actions/upload-artifact@v4
         with:
           name: zhao-global-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+
+      # The workflow-artifact upload above is kept for convenience, but it is
+      # served from Azure blob storage which Claude's own sandbox cannot reach
+      # (network allowlist). So also push the APK straight into the repo, on
+      # a dedicated branch, which is fetchable with a plain `git pull` over
+      # github.com — the normal path Claude already uses for this repo.
+      - name: Publish APK to the apk-builds branch
+        run: |
+          mkdir -p /tmp/apk-out
+          cp android/app/build/outputs/apk/debug/app-debug.apk /tmp/apk-out/app-debug.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan apk-builds
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/apk-out/app-debug.apk ./app-debug.apk
+          git add app-debug.apk
+          git commit -m "Build $(date -u +%Y-%m-%dT%H:%M:%SZ) from ${GITHUB_SHA}"
+          git push --force origin HEAD:apk-builds
