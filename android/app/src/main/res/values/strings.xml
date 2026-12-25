@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ZHAO Global</string>
+    <string name="title_activity_main">ZHAO Global</string>
+    <string name="package_name">com.ismail.matjar</string>
+    <string name="custom_url_scheme">com.ismail.matjar</string>
+</resources>

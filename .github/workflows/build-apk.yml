@@ -1,0 +1,47 @@
+name: Build debug APK
+
+# Builds a debug-signed APK on every push to main, and whenever triggered
+# manually. GitHub's ubuntu runners come with the Android SDK already
+# installed, which is why this runs here instead of in Claude's own
+# sandbox (that sandbox has no Android SDK and can't download one — its
+# network is restricted to a small allowlist that doesn't include
+# dl.google.com).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install JS dependencies
+        run: npm install
+
+      - name: Sync web assets into the Android project
+        run: npx cap sync android
+
+      - name: Make gradlew executable
+        run: chmod +x android/gradlew
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zhao-global-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
