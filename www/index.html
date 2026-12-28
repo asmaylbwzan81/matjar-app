@@ -152,6 +152,39 @@
   .order-row .oitem{color:#555; font-size:12.5px;}
 
   video.detail-img{object-fit:cover;}
+
+  /* ---- Wishlist heart (card + detail buy-bar) ---- */
+  .wish-btn{position:absolute; top:7px; left:7px; z-index:3; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 2px 6px rgba(0,0,0,.15); border:none; transition:transform .15s;}
+  .wish-btn:active{transform:scale(.88);}
+  .wish-btn.on{color:var(--red);}
+  .buy-bar .wish-circle{flex:0 0 auto; width:48px; background:#f8f8fa; color:#555; border:1.5px solid var(--line); border-radius:12px; font-size:19px;}
+  .buy-bar .wish-circle.on{color:var(--red); border-color:#ffd9d4; background:#fff3f1;}
+
+  /* ---- Swipeable image gallery on detail page ---- */
+  .gallery{position:relative;}
+  .gallery-track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+  .gallery-track::-webkit-scrollbar{display:none;}
+  .gallery-track img, .gallery-track video{flex:0 0 100%; scroll-snap-align:start; width:100%; height:100vw; max-height:420px; object-fit:cover; background:#eef0f2;}
+  .gallery-dots{position:absolute; bottom:10px; left:50%; transform:translateX(-50%); display:flex; gap:5px; z-index:2;}
+  .gallery-dots .dot{width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.55);}
+  .gallery-dots .dot.active{background:#fff; width:16px; border-radius:4px;}
+  .gallery-count{position:absolute; bottom:10px; right:12px; background:rgba(0,0,0,.45); color:#fff; font-size:11px; font-weight:700; padding:3px 9px; border-radius:10px; z-index:2;}
+
+  /* ---- Detail page section headers ---- */
+  .sec-head{font-size:14.5px; font-weight:800; margin:18px 0 8px; padding-top:14px; border-top:1px solid var(--line); color:var(--dark);}
+  .sec-head:first-of-type{border-top:none; padding-top:0;}
+  .spec-row{display:flex; font-size:13px; padding:7px 0; border-bottom:1px solid var(--line);}
+  .spec-row .k{flex:0 0 36%; color:#888;}
+  .spec-row .v{flex:1; color:#333; font-weight:600;}
+
+  /* ---- Related products row ---- */
+  .related-row{display:flex; gap:9px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none;}
+  .related-row::-webkit-scrollbar{display:none;}
+  .related-row .product{flex:0 0 130px;}
+
+  /* ---- Cart: explicit remove button ---- */
+  .cart-row .remove-btn{background:none; border:none; color:#bbb; font-size:17px; padding:4px 2px; flex:0 0 auto;}
+  .cart-row .remove-btn:active{color:var(--red);}
 </style>
 </head>
 <body>
@@ -277,6 +310,29 @@ let sortMode = "default";
 const SORTS = [["default","الكل"],["new","الأحدث"],["price_asc","الأقل سعراً"],["price_desc","الأعلى سعراً"]];
 let products = [];
 let cart = JSON.parse(localStorage.getItem('furn_cart') || '[]');
+let wishlist = JSON.parse(localStorage.getItem('furn_wishlist') || '[]');
+function saveWishlist(){ localStorage.setItem('furn_wishlist', JSON.stringify(wishlist)); }
+function isWished(id){ return wishlist.includes(id); }
+function toggleWishlist(id){
+  if(isWished(id)) wishlist = wishlist.filter(x=>x!==id);
+  else wishlist.push(id);
+  saveWishlist();
+  const on = isWished(id);
+  // The heart is a plain emoji glyph (🤍/❤️), not an icon font — toggling a CSS
+  // class alone recolors nothing, since emoji ignore `color`. Swap the glyph itself.
+  document.querySelectorAll(`[data-wish="${id}"]`).forEach(el=>{
+    el.classList.toggle('on', on);
+    el.textContent = on ? '❤️' : '🤍';
+  });
+  flashMsg(on ? 'انضافت للمفضلة ❤️' : 'انشالت من المفضلة');
+}
+// Real images for a product: the ZHAO backend sends a full gallery array
+// (p.images); locally admin-added products only ever have one img/video.
+// This never invents extra photos — it just uses what's already there.
+function productImages(p){
+  if(Array.isArray(p.images) && p.images.length) return p.images;
+  return p.img ? [p.img] : [];
+}
 
 // ---- Step 6 (ZHAO Global backend integration, additive only) ----
 // Products approved in ZHAO Admin are fetched into this SEPARATE array,
@@ -404,6 +460,7 @@ async function loadZhaoProducts(){
       cat: "أخرى", // imported items land under "أخرى" until categorized
       desc: p.description || '',
       img: (p.images && p.images[0]) || '',
+      images: Array.isArray(p.images) ? p.images : [], // full gallery, real data from the supplier feed
     }));
 
     renderGrid();
@@ -468,6 +525,7 @@ function renderGrid(){
     const out = p.inStock === false;
     return `
     <div class="product" onclick="openDetail(${p.id})">
+      <button class="wish-btn ${isWished(p.id)?'on':''}" data-wish="${p.id}" onclick="event.stopPropagation(); toggleWishlist(${p.id})">${isWished(p.id)?'❤️':'🤍'}</button>
       <img src="${p.img || phImg(p.name)}">
       ${onSale ? `<div class="sale-badge">خصم ${p.saleDiscount}%</div>` : ''}
       ${out ? `<div class="stock-badge">غير متوفر حالياً</div>` : ''}
@@ -489,10 +547,29 @@ function openDetail(id){
   detailQty = 1;
   const out = p.inStock === false;
   const onSale = saleActive(p);
+  const imgs = productImages(p);
+  const hasVideo = !!p.video;
+  const slideCount = hasVideo ? 1 : Math.max(imgs.length, 1);
+
+  // Related products: same category, excluding this one, real data only — no invented items.
+  const related = products.concat(zhaoProducts)
+    .filter(x => x.id !== p.id && x.cat === p.cat)
+    .slice(0, 10);
+
   document.getElementById('detailPage').innerHTML = `
-    <div style="position:relative;">
+    <div class="gallery">
       <button onclick="showPage('homePage')" style="position:absolute; top:10px; right:10px; z-index:5; background:rgba(0,0,0,.5); color:#fff; border:none; border-radius:50%; width:34px; height:34px;">›</button>
-      ${p.video ? `<video class="detail-img" src="${p.video}" controls playsinline></video>` : `<img class="detail-img" src="${p.img || phImg(p.name)}">`}
+      <button class="wish-btn" style="top:10px; left:10px;" data-wish="${p.id}" onclick="toggleWishlist(${p.id})">${isWished(p.id)?'❤️':'🤍'}</button>
+      <div class="gallery-track" id="galleryTrack" onscroll="onGalleryScroll(${slideCount})">
+        ${hasVideo
+          ? `<video src="${p.video}" controls playsinline></video>`
+          : (imgs.length ? imgs.map(src => `<img src="${src}">`).join('') : `<img src="${phImg(p.name)}">`)
+        }
+      </div>
+      ${slideCount > 1 ? `
+        <div class="gallery-dots" id="galleryDots">${Array.from({length:slideCount}).map((_,i)=>`<span class="dot ${i===0?'active':''}"></span>`).join('')}</div>
+        <div class="gallery-count" id="galleryCount">1/${slideCount}</div>
+      ` : ''}
     </div>
     <div class="detail-body">
       <div class="detail-price">${unitPrice(p)} $ ${onSale ? `<span style="color:#999; text-decoration:line-through; font-size:15px; font-weight:400;">${p.price} $</span>` : ''}</div>
@@ -504,19 +581,37 @@ function openDetail(id){
       </div>
       <div class="detail-name">${p.name}</div>
       <div class="cat-chip">${p.cat || ''}</div>
-      ${out ? '' : `<div class="delivery-note">📦 التوصيل خلال 7-15 يوم عمل حسب موقعك</div>`}
       ${p.bulkQty > 0 && p.bulkDiscount > 0 ? `<div class="bulk-note">🎁 اشتر ${p.bulkQty} قطع أو أكتر واحصل على خصم ${p.bulkDiscount}%</div>` : ''}
       ${out ? `<div class="out-text">⚠️ هاي القطعة غير متوفرة حالياً بالمخزون</div>` : ''}
-      <div class="detail-desc">${p.desc || 'لا يوجد وصف إضافي.'}</div>
       ${out ? '' : `
       <div class="qty-stepper">
         <button onclick="stepQty(-1, ${p.id})">-</button>
         <span id="detailQtyVal">1</span>
         <button onclick="stepQty(1, ${p.id})">+</button>
       </div>`}
+
+      <div class="sec-head">الوصف</div>
+      <div class="detail-desc">${p.desc || 'لا يوجد وصف إضافي.'}</div>
+
+      <div class="sec-head">الشحن والتوصيل</div>
+      ${out ? `<div class="out-text">غير متوفرة حالياً بالمخزون</div>` : `<div class="delivery-note">📦 التوصيل خلال 7-15 يوم عمل حسب موقعك، وشحن مجاني لكل الطلبات</div>`}
+
+      ${related.length ? `
+        <div class="sec-head">منتجات مشابهة</div>
+        <div class="related-row">${related.map(r => `
+          <div class="product" onclick="openDetail(${r.id})">
+            <img src="${r.img || phImg(r.name)}">
+            <div class="pinfo">
+              <div class="pname">${r.name}</div>
+              <div class="pprice"><span class="cur">$</span><b>${unitPrice(r)}</b></div>
+            </div>
+          </div>`).join('')}
+        </div>
+      ` : ''}
     </div>
     <div style="height:90px"></div>
     <div class="buy-bar">
+      <button class="wish-circle ${isWished(p.id)?'on':''}" data-wish="${p.id}" onclick="toggleWishlist(${p.id})">${isWished(p.id)?'❤️':'🤍'}</button>
       ${out
         ? `<button class="buynow" style="flex:1; background:#ccc; color:#666;" disabled>غير متوفر حالياً</button>`
         : `<button class="addcart" onclick="addToCart(${p.id}, detailQty)">أضف للسلة</button>
@@ -537,6 +632,15 @@ function openDetail(id){
     _countdownTimer = setInterval(tick, 30000);
   }
   showPage('detailPage');
+}
+
+function onGalleryScroll(slideCount){
+  const track = document.getElementById('galleryTrack');
+  if(!track || slideCount <= 1) return;
+  const idx = Math.round(track.scrollLeft / track.clientWidth);
+  document.querySelectorAll('#galleryDots .dot').forEach((d,i)=>d.classList.toggle('active', i===idx));
+  const countEl = document.getElementById('galleryCount');
+  if(countEl) countEl.textContent = `${Math.min(idx+1, slideCount)}/${slideCount}`;
 }
 
 function stepQty(d, id){
@@ -590,6 +694,7 @@ function renderCart(){
         <span>${c.qty}</span>
         <button onclick="changeQty(${p.id},1)">+</button>
       </div>
+      <button class="remove-btn" onclick="removeFromCart(${p.id})" title="إزالة">🗑️</button>
     </div>`;
   }).join('');
   document.querySelectorAll('.checkout-total').forEach(e=>e.remove());
@@ -604,6 +709,12 @@ function changeQty(id, d){
   if(!c) return;
   c.qty += d;
   if(c.qty<=0) cart = cart.filter(x=>x.id!==id);
+  saveCart();
+  renderCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(x=>x.id!==id);
   saveCart();
   renderCart();
 }
@@ -842,6 +953,20 @@ function showPage(pageId, tabEl){
   }
   if(pageId==='cartPage') renderCart();
   if(pageId==='adminPage') renderAdminList();
+  // The product detail page has its own sticky bottom bar (wishlist / add-to-cart /
+  // buy-now) at the same bottom:0 position as the main tab bar. Without hiding the
+  // tab bar here, it renders on top (later in the DOM, same z-index) and silently
+  // swallows taps on the buy-bar buttons underneath it.
+  const tabbarEl = document.querySelector('.tabbar');
+  if(tabbarEl) tabbarEl.style.display = (pageId === 'detailPage') ? 'none' : 'flex';
+  // The floating "+" FAB is the admin add-product shortcut — it has no place
+  // floating over the customer's cart/checkout bar or the product detail buy-bar,
+  // where it used to sit on top of the "Complete order" text. Only show it on
+  // the home/admin pages. (Note: body > .fab, not .fab in general — the admin
+  // page has its own full-width "+ إضافة قطعة جديدة" button that also uses
+  // the .fab class but must stay untouched.)
+  const fabEl = document.querySelector('body > .fab');
+  if(fabEl) fabEl.style.display = (pageId === 'homePage' || pageId === 'adminPage') ? 'flex' : 'none';
   window.scrollTo(0,0);
 }
 
