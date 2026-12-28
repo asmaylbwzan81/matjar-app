@@ -22,67 +22,83 @@
     --r-sm:8px;
     --r-md:14px;
     --r-lg:20px;
-    --shadow-card:0 2px 10px rgba(20,20,30,.07), 0 1px 2px rgba(20,20,30,.05);
-    --shadow-float:0 8px 20px rgba(226,35,26,.28);
+    --r-card:11px;
+    --shadow-card:0 1px 3px rgba(20,20,30,.07), 0 1px 1px rgba(20,20,30,.04);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   body{margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif; background:var(--bg); color:var(--dark); padding-bottom:74px; -webkit-font-smoothing:antialiased;}
   button{font-family:inherit; cursor:pointer;}
   button:active{transform:scale(.96);}
 
-  header{position:sticky; top:0; z-index:50; background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; padding:12px 12px 10px; box-shadow:0 4px 14px rgba(226,35,26,.25);}
-  .header-top{display:flex; align-items:center; gap:10px;}
-  .logo{font-weight:800; font-size:19px; white-space:nowrap; letter-spacing:.2px; text-shadow:0 1px 2px rgba(0,0,0,.12);}
-  .search{flex:1; background:rgba(255,255,255,.96); border-radius:22px; display:flex; align-items:center; gap:6px; padding:9px 16px; color:#aaa; font-size:14px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.02);}
-  .cart-btn{position:relative; background:rgba(255,255,255,.22); border-radius:50%; width:40px; height:40px; display:flex; align-items:center; justify-content:center; font-size:18px; transition:background .15s;}
-  .cart-btn:active{background:rgba(255,255,255,.35);}
-  .cart-count{position:absolute; top:-4px; left:-4px; background:var(--dark); color:#fff; font-size:10px; font-weight:700; border-radius:50%; width:18px; height:18px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px rgba(226,35,26,1);}
-  .cats{display:flex; gap:10px; overflow-x:auto; margin-top:12px; padding-bottom:2px; scrollbar-width:none;}
-  .cats::-webkit-scrollbar{display:none;}
-  .cat{white-space:nowrap; font-size:13.5px; font-weight:600; padding:6px 14px; opacity:.92; border-radius:16px; background:rgba(255,255,255,.14); transition:background .15s,opacity .15s;}
-  .cat.active{font-weight:800; opacity:1; background:#fff; color:var(--red); box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  /* ===================================================================
+     HOME / HEADER / PRODUCT-CARD DESIGN SYSTEM (rebuilt)
+     A real app shell: a compact white app bar (search + cart) with a
+     horizontally-scrolling category strip directly under it, then the
+     product grid starts immediately — no colored hero banner, no trust
+     strip, no stacked promo cards between the header and the products.
+     Brand color (red/orange) is reserved for price, discounts and calls
+     to action, not for painting the whole top of the screen.
+     =================================================================== */
+  header{position:sticky; top:0; z-index:50; background:#fff; padding:8px 10px 0; box-shadow:0 1px 0 var(--line);}
+  .topbar{display:flex; align-items:center; gap:8px; padding-bottom:8px;}
+  .brand{display:flex; flex-direction:column; line-height:1.05; white-space:nowrap; flex-shrink:0;}
+  .brand .b1{font-weight:800; font-size:14.5px; color:var(--red); letter-spacing:.2px;}
+  .brand .b2{font-size:8px; font-weight:700; color:var(--muted); letter-spacing:1.2px;}
+  .search{flex:1; background:var(--bg); border-radius:18px; display:flex; align-items:center; gap:6px; height:34px; padding:0 13px; min-width:0;}
+  .search .s-ic{font-size:12.5px; opacity:.55; flex-shrink:0;}
+  .search input{border:none; outline:none; background:transparent; width:100%; font-size:13px; font-family:inherit; color:#333;}
+  .search input::placeholder{color:#aaa;}
+  .cart-btn{position:relative; background:var(--bg); border:none; border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; padding:0;}
+  .cart-btn .cart-count{position:absolute; top:-3px; left:-3px; background:var(--red); color:#fff; font-size:9.5px; font-weight:700; border-radius:50%; width:16px; height:16px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #fff;}
 
-  .banner{position:relative; margin:10px 12px; border-radius:var(--r-md); overflow:hidden; background:linear-gradient(120deg,#241005,#6b3a16 60%,#8a4a1c); color:#ffd27a; padding:13px 18px; text-align:center; font-weight:800; font-size:14.5px; box-shadow:0 6px 16px rgba(60,30,5,.25);}
-  .banner::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 85% -10%, rgba(255,180,90,.35), transparent 55%), radial-gradient(circle at 5% 120%, rgba(255,120,40,.25), transparent 50%); pointer-events:none;}
-  .banner small{display:block; font-weight:500; color:#f0c48a; margin-top:4px; font-size:11.5px; position:relative;}
+  .catnav{display:flex; gap:7px; overflow-x:auto; padding:0 0 8px; scrollbar-width:none;}
+  .catnav::-webkit-scrollbar{display:none;}
+  .cat{white-space:nowrap; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:14px; background:var(--bg); color:#555; border:none; flex-shrink:0;}
+  .cat.active{background:var(--red); color:#fff; font-weight:700;}
 
-  .trustbar{display:flex; margin:8px 12px 0; background:#fff3e9; border-radius:var(--r-sm); overflow:hidden; box-shadow:0 1px 4px rgba(20,20,30,.05);}
-  .trustbar .tcell{flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:7px 4px; font-size:11px; font-weight:700; color:#8a4a1c; text-align:center;}
-  .trustbar .tcell:not(:first-child){border-right:1px solid rgba(138,74,28,.15);}
-  .trustbar .tcell .ic{font-size:13px;}
-
-  .guarantee{margin:8px 12px 0; background:linear-gradient(135deg,#1a7a3e,#28a35a); color:#fff; border-radius:var(--r-sm); padding:10px 14px; font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:8px; box-shadow:0 3px 10px rgba(26,122,62,.25);}
-  .guarantee .arr{margin-right:auto; opacity:.85; font-size:14px;}
-
-  .sortbar{display:flex; gap:18px; padding:10px 14px 7px; overflow-x:auto; scrollbar-width:none;}
+  .sortbar{display:flex; gap:16px; padding:8px 12px 6px; overflow-x:auto; scrollbar-width:none;}
   .sortbar::-webkit-scrollbar{display:none;}
-  .sortbar .spill{white-space:nowrap; font-size:13.5px; font-weight:700; color:var(--muted); padding-bottom:7px; border-bottom:2.5px solid transparent;}
+  .sortbar .spill{white-space:nowrap; font-size:12.5px; font-weight:700; color:var(--muted); padding-bottom:6px; border-bottom:2.5px solid transparent;}
   .sortbar .spill.active{color:var(--dark); border-color:var(--red);}
 
-  .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:2px 10px;}
-  .product{background:var(--card); border-radius:var(--r-md); overflow:hidden; box-shadow:var(--shadow-card); position:relative; transition:transform .15s, box-shadow .15s; animation:fadeInUp .35s ease both;}
-  .product:active{transform:scale(.97);}
-  .product img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#eef0f2; border-radius:var(--r-md) var(--r-md) 0 0;}
-  .product .pinfo{padding:8px 9px 10px;}
-  .product .pname{font-size:12.5px; line-height:1.35; height:34px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; color:#333;}
-  .product .pprice{color:var(--dark); font-weight:800; font-size:16.5px; margin-top:6px; display:flex; align-items:baseline; gap:6px;}
-  .product .pprice .cur{font-size:12px; font-weight:700; color:var(--red);}
+  /* ---- Product grid + card ---- */
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 10px 4px;}
+  .product{background:var(--card); border-radius:var(--r-card); overflow:hidden; box-shadow:var(--shadow-card); animation:fadeInUp .3s ease both;}
+  .product:active{transform:scale(.98);}
+  /* Every absolutely-positioned overlay (wishlist heart, sale badge, stock
+     badge) is scoped to .imgwrap, which is exactly the image's own box —
+     not the whole card — so an overlay can never cover the title or price
+     underneath it, by construction rather than by careful pixel offsets. */
+  .product .imgwrap{position:relative; aspect-ratio:1/1; background:#f0f1f3; overflow:hidden;}
+  .product .imgwrap img{width:100%; height:100%; object-fit:cover; display:block;}
+  .product .pinfo{padding:7px 8px 8px;}
+  .product .pname{font-size:12.5px; line-height:1.3; height:32px; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; color:#2b2b2e;}
+  .product .pricerow{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:5px;}
+  .product .pprice{color:var(--dark); font-weight:800; font-size:15.5px; display:flex; align-items:baseline; gap:5px; min-width:0;}
+  .product .pprice .cur{font-size:11.5px; font-weight:700; color:var(--red);}
   .product .pprice b{color:var(--red);}
-  .product .pprice .was{color:#aaa; text-decoration:line-through; font-size:11.5px; font-weight:500;}
-  .product .shipline{display:flex; align-items:center; gap:4px; font-size:10.5px; color:#2a9d57; font-weight:700; margin-top:4px;}
-  .product .addbtn{position:absolute; bottom:9px; left:9px; background:linear-gradient(135deg,var(--orange),var(--red)); color:#fff; border:none; width:28px; height:28px; border-radius:50%; font-size:17px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(226,35,26,.35); line-height:0;}
-  .badge{position:absolute; top:7px; right:7px; background:var(--red); color:#fff; font-size:10px; font-weight:700; padding:3px 7px; border-radius:6px; box-shadow:0 2px 5px rgba(0,0,0,.15);}
-  .pick-badge{position:absolute; top:7px; left:7px; background:var(--dark); color:#fff; font-size:9.5px; font-weight:700; padding:3px 6px; border-radius:5px; letter-spacing:.2px;}
+  .product .pprice .was{color:#aaa; text-decoration:line-through; font-size:11px; font-weight:500;}
+  .product .rating{font-size:10.5px; color:#888; margin-top:3px; display:flex; align-items:center; gap:3px;}
+  .product .rating .stars{color:#f5a623;}
+  .product .shipline{font-size:10px; color:#888; font-weight:600; margin-top:3px;}
+  /* Add-to-cart sits inline next to the price, in normal flow — never
+     absolutely positioned over the card, so it can't drift on top of
+     anything regardless of title length or card height. */
+  .product .addbtn{background:var(--red); color:#fff; border:none; width:22px; height:22px; border-radius:50%; font-size:14px; display:flex; align-items:center; justify-content:center; line-height:0; flex-shrink:0;}
+  .product .wish-btn{position:absolute; top:6px; left:6px; z-index:3; width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.85); display:flex; align-items:center; justify-content:center; font-size:12px; box-shadow:0 1px 4px rgba(0,0,0,.12); border:none;}
+  .product .sale-badge{position:absolute; top:6px; right:6px; background:var(--red); color:#fff; font-size:10px; padding:2px 6px; border-radius:5px; font-weight:800;}
+  .product .stock-badge{position:absolute; inset:0; background:rgba(255,255,255,.78); display:flex; align-items:center; justify-content:center; font-weight:800; color:#666; font-size:12.5px;}
 
-  @keyframes fadeInUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+  @keyframes fadeInUp{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
 
-  .fab{position:fixed; bottom:82px; left:16px; background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; box-shadow:var(--shadow-float); z-index:60; border:none; transition:transform .15s;}
+  .fab{position:fixed; bottom:78px; left:16px; background:var(--red); color:#fff; width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow:0 2px 10px rgba(226,35,26,.35); z-index:60; border:none; transition:transform .15s;}
 
   .tabbar{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); display:flex; z-index:60; box-shadow:0 -4px 14px rgba(20,20,30,.06); padding-bottom:env(safe-area-inset-bottom);}
-  .tabbar .tab{flex:1; text-align:center; padding:9px 0 7px; font-size:11px; color:var(--muted); font-weight:600; transition:color .15s;}
+  .tabbar .tab{flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 0 7px; font-size:10.5px; color:var(--muted); font-weight:600; transition:color .15s;}
   .tabbar .tab.active{color:var(--red);}
-  .tabbar .tab .ic{font-size:20px; display:block; margin-bottom:2px; transition:transform .15s;}
-  .tabbar .tab.active .ic{transform:translateY(-1px) scale(1.08);}
+  .tabbar .tab .ic-wrap{width:26px; height:20px; display:flex; align-items:center; justify-content:center; border-radius:10px; transition:background .15s;}
+  .tabbar .tab.active .ic-wrap{background:#fdeceb;}
+  .tabbar .tab .ic{font-size:17px; line-height:1;}
 
   .sheet-overlay{position:fixed; inset:0; background:rgba(10,10,15,.5); display:none; z-index:100; backdrop-filter:blur(1px);}
   .sheet-overlay.show{display:block;}
@@ -123,12 +139,6 @@
   .checkout-total b{color:var(--red); font-size:18px;}
   .checkout-total button{background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; border:none; padding:12px 24px; border-radius:12px; font-weight:800; box-shadow:0 6px 16px rgba(226,35,26,.3);}
 
-  .search{border:none;}
-  .search input{border:none; outline:none; background:transparent; width:100%; font-size:14px; font-family:inherit; color:#333;}
-  .search input::placeholder{color:#aaa;}
-
-  .sale-badge{position:absolute; top:7px; right:7px; background:linear-gradient(135deg,var(--red),#ff4d3d); color:#fff; font-size:10px; padding:3px 7px; border-radius:6px; font-weight:800; box-shadow:0 2px 5px rgba(0,0,0,.18);}
-  .stock-badge{position:absolute; inset:0; background:rgba(255,255,255,.78); display:flex; align-items:center; justify-content:center; font-weight:800; color:#666; font-size:13px; backdrop-filter:blur(1px);}
   .countdown{background:#fff3e6; color:var(--red); font-size:12px; padding:7px 11px; border-radius:var(--r-sm); margin:9px 0; display:inline-block; font-weight:800;}
   .bulk-note{background:#eafaf0; color:#1a7a3e; font-size:12px; padding:9px 11px; border-radius:var(--r-sm); margin:9px 0; font-weight:600;}
   .out-text{color:#c0392b; font-size:12px; font-weight:700; margin:7px 0;}
@@ -153,7 +163,9 @@
 
   video.detail-img{object-fit:cover;}
 
-  /* ---- Wishlist heart (card + detail buy-bar) ---- */
+  /* ---- Wishlist heart (detail gallery overlay; grid-card sizing/position
+     is set by the more specific ".product .wish-btn" rule in the design
+     system block above, which deliberately wins over this one on cards) ---- */
   .wish-btn{position:absolute; top:7px; left:7px; z-index:3; width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 2px 6px rgba(0,0,0,.15); border:none; transition:transform .15s;}
   .wish-btn:active{transform:scale(.88);}
   .wish-btn.on{color:var(--red);}
@@ -208,24 +220,16 @@
 <body>
 
 <header>
-  <div class="header-top">
-    <div class="logo">🛒 ZHAO Global</div>
-    <div class="search">🔍 <input type="text" id="searchInput" placeholder="دوّر على قطعة..." oninput="renderGrid()"></div>
-    <div class="cart-btn" onclick="showPage('cartPage')">🛒<span class="cart-count" id="cartCount">0</span></div>
+  <div class="topbar">
+    <div class="brand"><span class="b1">ZHAO</span><span class="b2">GLOBAL</span></div>
+    <div class="search"><span class="s-ic">🔍</span><input type="text" id="searchInput" placeholder="دوّر على قطعة..." oninput="renderGrid()"></div>
+    <button class="cart-btn" onclick="showPage('cartPage')"><span class="ic">🛒</span><span class="cart-count" id="cartCount">0</span></button>
   </div>
-  <div class="cats" id="catsBar"></div>
+  <div class="catnav" id="catsBar"></div>
 </header>
 
 <!-- HOME PAGE -->
 <div class="page active" id="homePage">
-  <div class="trustbar">
-    <div class="tcell"><span class="ic">🚚</span>شحن مجاني</div>
-    <div class="tcell"><span class="ic">🔒</span>دفع آمن</div>
-    <div class="tcell"><span class="ic">🛡️</span>جودة مضمونة</div>
-  </div>
-  <div class="banner">🔥 عروض الأسبوع — خصومات لحد 30%
-    <small>Shop Smart. Live Better.</small>
-  </div>
   <div class="sortbar" id="sortBar"></div>
   <div class="grid" id="productGrid"></div>
   <div style="height:90px"></div>
@@ -260,9 +264,9 @@
 <button class="fab" onclick="openProductSheet()" title="إضافة قطعة">+</button>
 
 <div class="tabbar">
-  <div class="tab active" data-tab="homePage" onclick="showPage('homePage', this)"><span class="ic">🏠</span>الرئيسية</div>
-  <div class="tab" data-tab="cartPage" onclick="showPage('cartPage', this)"><span class="ic">🛒</span>السلة</div>
-  <div class="tab" data-tab="adminPage" onclick="showPage('adminPage', this)"><span class="ic">⚙️</span>إدارة المحل</div>
+  <div class="tab active" data-tab="homePage" onclick="showPage('homePage', this)"><span class="ic-wrap"><span class="ic">🏠</span></span>الرئيسية</div>
+  <div class="tab" data-tab="cartPage" onclick="showPage('cartPage', this)"><span class="ic-wrap"><span class="ic">🛒</span></span>السلة</div>
+  <div class="tab" data-tab="adminPage" onclick="showPage('adminPage', this)"><span class="ic-wrap"><span class="ic">⚙️</span></span>إدارة المحل</div>
 </div>
 
 <!-- Add/Edit product bottom sheet -->
@@ -557,18 +561,27 @@ function renderGrid(){
   grid.innerHTML = list.map(p => {
     const onSale = saleActive(p);
     const out = p.inStock === false;
+    // Rating only renders when the product actually carries real rating data
+    // (p.rating / p.reviewCount) — nothing here is invented when it's absent,
+    // which is why most cards show no stars at all right now.
+    const hasRating = typeof p.rating === 'number' && p.rating > 0;
     return `
     <div class="product" onclick="openDetail(${p.id})">
-      <button class="wish-btn ${isWished(p.id)?'on':''}" data-wish="${p.id}" onclick="event.stopPropagation(); toggleWishlist(${p.id})">${isWished(p.id)?'❤️':'🤍'}</button>
-      <img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
-      ${onSale ? `<div class="sale-badge">خصم ${p.saleDiscount}%</div>` : ''}
-      ${out ? `<div class="stock-badge">غير متوفر حالياً</div>` : ''}
+      <div class="imgwrap">
+        <button class="wish-btn ${isWished(p.id)?'on':''}" data-wish="${p.id}" onclick="event.stopPropagation(); toggleWishlist(${p.id})">${isWished(p.id)?'❤️':'🤍'}</button>
+        <img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
+        ${onSale ? `<div class="sale-badge">خصم ${p.saleDiscount}%</div>` : ''}
+        ${out ? `<div class="stock-badge">غير متوفر حالياً</div>` : ''}
+      </div>
       <div class="pinfo">
         <div class="pname">${p.name}</div>
-        <div class="pprice"><span class="cur">$</span><b>${unitPrice(p)}</b>${onSale ? ` <span class="was">${p.price}</span>` : ''}</div>
+        ${hasRating ? `<div class="rating"><span class="stars">★ ${p.rating.toFixed(1)}</span>${p.reviewCount ? ` <span>(${p.reviewCount})</span>` : ''}</div>` : ''}
+        <div class="pricerow">
+          <div class="pprice"><span class="cur">$</span><b>${unitPrice(p)}</b>${onSale ? ` <span class="was">${p.price}</span>` : ''}</div>
+          ${out ? '' : `<button class="addbtn" onclick="event.stopPropagation(); addToCart(${p.id})">+</button>`}
+        </div>
         <div class="shipline">🚚 شحن مجاني</div>
       </div>
-      ${out ? '' : `<button class="addbtn" onclick="event.stopPropagation(); addToCart(${p.id})">+</button>`}
     </div>
   `;}).join('');
 }
