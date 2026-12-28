@@ -42,24 +42,24 @@
   .cat{white-space:nowrap; font-size:13.5px; font-weight:600; padding:6px 14px; opacity:.92; border-radius:16px; background:rgba(255,255,255,.14); transition:background .15s,opacity .15s;}
   .cat.active{font-weight:800; opacity:1; background:#fff; color:var(--red); box-shadow:0 2px 6px rgba(0,0,0,.12);}
 
-  .banner{position:relative; margin:12px; border-radius:var(--r-md); overflow:hidden; background:linear-gradient(120deg,#241005,#6b3a16 60%,#8a4a1c); color:#ffd27a; padding:18px 20px; text-align:center; font-weight:800; font-size:15.5px; box-shadow:0 6px 16px rgba(60,30,5,.25);}
+  .banner{position:relative; margin:10px 12px; border-radius:var(--r-md); overflow:hidden; background:linear-gradient(120deg,#241005,#6b3a16 60%,#8a4a1c); color:#ffd27a; padding:13px 18px; text-align:center; font-weight:800; font-size:14.5px; box-shadow:0 6px 16px rgba(60,30,5,.25);}
   .banner::before{content:""; position:absolute; inset:0; background:radial-gradient(circle at 85% -10%, rgba(255,180,90,.35), transparent 55%), radial-gradient(circle at 5% 120%, rgba(255,120,40,.25), transparent 50%); pointer-events:none;}
-  .banner small{display:block; font-weight:500; color:#f0c48a; margin-top:6px; font-size:12px; position:relative;}
+  .banner small{display:block; font-weight:500; color:#f0c48a; margin-top:4px; font-size:11.5px; position:relative;}
 
-  .trustbar{display:flex; margin:10px 12px 0; background:#fff3e9; border-radius:var(--r-sm); overflow:hidden; box-shadow:0 1px 4px rgba(20,20,30,.05);}
-  .trustbar .tcell{flex:1; display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 6px; font-size:11.5px; font-weight:700; color:#8a4a1c; text-align:center;}
-  .trustbar .tcell:first-child{border-left:1px solid rgba(138,74,28,.15);}
-  .trustbar .tcell .ic{font-size:14px;}
+  .trustbar{display:flex; margin:8px 12px 0; background:#fff3e9; border-radius:var(--r-sm); overflow:hidden; box-shadow:0 1px 4px rgba(20,20,30,.05);}
+  .trustbar .tcell{flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:7px 4px; font-size:11px; font-weight:700; color:#8a4a1c; text-align:center;}
+  .trustbar .tcell:not(:first-child){border-right:1px solid rgba(138,74,28,.15);}
+  .trustbar .tcell .ic{font-size:13px;}
 
   .guarantee{margin:8px 12px 0; background:linear-gradient(135deg,#1a7a3e,#28a35a); color:#fff; border-radius:var(--r-sm); padding:10px 14px; font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:8px; box-shadow:0 3px 10px rgba(26,122,62,.25);}
   .guarantee .arr{margin-right:auto; opacity:.85; font-size:14px;}
 
-  .sortbar{display:flex; gap:18px; padding:14px 14px 8px; overflow-x:auto; scrollbar-width:none;}
+  .sortbar{display:flex; gap:18px; padding:10px 14px 7px; overflow-x:auto; scrollbar-width:none;}
   .sortbar::-webkit-scrollbar{display:none;}
   .sortbar .spill{white-space:nowrap; font-size:13.5px; font-weight:700; color:var(--muted); padding-bottom:7px; border-bottom:2.5px solid transparent;}
   .sortbar .spill.active{color:var(--dark); border-color:var(--red);}
 
-  .grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:2px 9px;}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:2px 10px;}
   .product{background:var(--card); border-radius:var(--r-md); overflow:hidden; box-shadow:var(--shadow-card); position:relative; transition:transform .15s, box-shadow .15s; animation:fadeInUp .35s ease both;}
   .product:active{transform:scale(.97);}
   .product img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#eef0f2; border-radius:var(--r-md) var(--r-md) 0 0;}
@@ -182,6 +182,24 @@
   .related-row::-webkit-scrollbar{display:none;}
   .related-row .product{flex:0 0 130px;}
 
+  /* ---- Variant chips (color / size) on the detail page ---- */
+  .variant-group{margin:4px 0 2px;}
+  .variant-group .vlabel{font-size:12.5px; font-weight:700; color:#555; margin-bottom:7px;}
+  .variant-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .vchip{padding:7px 15px; border-radius:18px; border:1.5px solid #e4e4e8; background:#fff; font-size:13px; font-weight:600; color:#444;}
+  .vchip.sel{border-color:var(--red); color:var(--red); background:#fff3f1; font-weight:800;}
+
+  /* ---- Expandable description ---- */
+  .detail-desc.clamped{max-height:84px; overflow:hidden; position:relative;}
+  .detail-desc.clamped::after{content:""; position:absolute; bottom:0; left:0; right:0; height:32px; background:linear-gradient(transparent, #fff);}
+  .desc-toggle{color:var(--red); font-weight:700; font-size:13px; margin-top:6px; background:none; border:none; padding:0;}
+
+  /* ---- Cart: order summary breakdown ---- */
+  .order-summary{background:#fff; padding:10px 14px 0;}
+  .order-summary .srow{display:flex; justify-content:space-between; font-size:13px; color:#666; padding:4px 0;}
+  .order-summary .srow.total{font-size:15px; font-weight:800; color:var(--dark); border-top:1px solid var(--line); margin-top:4px; padding-top:9px;}
+  .order-summary .srow.total b{color:var(--red);}
+
   /* ---- Cart: explicit remove button ---- */
   .cart-row .remove-btn{background:none; border:none; color:#bbb; font-size:17px; padding:4px 2px; flex:0 0 auto;}
   .cart-row .remove-btn:active{color:var(--red);}
@@ -201,12 +219,12 @@
 <!-- HOME PAGE -->
 <div class="page active" id="homePage">
   <div class="trustbar">
-    <div class="tcell"><span class="ic">🚚</span>شحن مجاني لكل الطلبات</div>
-    <div class="tcell"><span class="ic">🔒</span>دفع آمن 100%</div>
+    <div class="tcell"><span class="ic">🚚</span>شحن مجاني</div>
+    <div class="tcell"><span class="ic">🔒</span>دفع آمن</div>
+    <div class="tcell"><span class="ic">🛡️</span>جودة مضمونة</div>
   </div>
-  <div class="guarantee">🛡️ تسوق بثقة — جودة مضمونة على كل قطعة<span class="arr">‹</span></div>
   <div class="banner">🔥 عروض الأسبوع — خصومات لحد 30%
-    <small>Shop Smart. Live Better. · أسعار خاصة لفترة محدودة</small>
+    <small>Shop Smart. Live Better.</small>
   </div>
   <div class="sortbar" id="sortBar"></div>
   <div class="grid" id="productGrid"></div>
@@ -266,6 +284,11 @@
     <select id="prodCat"></select>
     <label>وصف (اختياري)</label>
     <textarea id="prodDesc" rows="3" placeholder="تفاصيل، خامة، مقاسات..."></textarea>
+
+    <label>الألوان المتوفرة (اختياري، افصل بفاصلة)</label>
+    <input type="text" id="prodColors" placeholder="مثلاً: أسود، أبيض، أحمر">
+    <label>المقاسات المتوفرة (اختياري، افصل بفاصلة)</label>
+    <input type="text" id="prodSizes" placeholder="مثلاً: S, M, L, XL">
 
     <label>فيديو للقطعة (اختياري، بدل أو مع الصورة)</label>
     <input type="file" accept="video/*" id="videoInput" onchange="previewVideo(event)">
@@ -488,6 +511,17 @@ function phImg(name){
   // neutral placeholder (no external network needed)
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="#eee"/><text x="50%" y="50%" font-size="60" text-anchor="middle" dominant-baseline="middle">🛋️</text></svg>`);
 }
+// Precomputed once: contains no quote characters, so it's always safe to
+// splice straight into a single-quoted HTML onerror="" attribute below.
+const BROKEN_IMG_FALLBACK = phImg('');
+// Shared onerror snippet for every <img> that shows a product photo (grid
+// cards, gallery, cart rows, admin list, related row). A real photo URL can
+// occasionally fail — a slow mobile connection, a supplier CDN hiccup, an
+// admin photo that didn't finish uploading — and without this the browser
+// shows its own ugly broken-image glyph instead of gracefully falling back
+// to the neutral placeholder. This never replaces a *working* photo; it
+// only catches ones that fail to load.
+const IMG_FALLBACK_ATTR = `onerror="this.onerror=null;this.src='${BROKEN_IMG_FALLBACK}'"`;
 
 // ---- Pricing helpers (flash-sale + bulk-quantity discounts) ----
 function saleActive(p){
@@ -526,7 +560,7 @@ function renderGrid(){
     return `
     <div class="product" onclick="openDetail(${p.id})">
       <button class="wish-btn ${isWished(p.id)?'on':''}" data-wish="${p.id}" onclick="event.stopPropagation(); toggleWishlist(${p.id})">${isWished(p.id)?'❤️':'🤍'}</button>
-      <img src="${p.img || phImg(p.name)}">
+      <img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
       ${onSale ? `<div class="sale-badge">خصم ${p.saleDiscount}%</div>` : ''}
       ${out ? `<div class="stock-badge">غير متوفر حالياً</div>` : ''}
       <div class="pinfo">
@@ -545,6 +579,8 @@ function openDetail(id){
   const p = findAnyProduct(id);
   if(!p) return;
   detailQty = 1;
+  selectedColor = (p.colors && p.colors[0]) || null;
+  selectedSize = (p.sizes && p.sizes[0]) || null;
   const out = p.inStock === false;
   const onSale = saleActive(p);
   const imgs = productImages(p);
@@ -563,7 +599,7 @@ function openDetail(id){
       <div class="gallery-track" id="galleryTrack" onscroll="onGalleryScroll(${slideCount})">
         ${hasVideo
           ? `<video src="${p.video}" controls playsinline></video>`
-          : (imgs.length ? imgs.map(src => `<img src="${src}">`).join('') : `<img src="${phImg(p.name)}">`)
+          : (imgs.length ? imgs.map(src => `<img src="${src}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>`).join('') : `<img src="${phImg(p.name)}">`)
         }
       </div>
       ${slideCount > 1 ? `
@@ -583,6 +619,18 @@ function openDetail(id){
       <div class="cat-chip">${p.cat || ''}</div>
       ${p.bulkQty > 0 && p.bulkDiscount > 0 ? `<div class="bulk-note">🎁 اشتر ${p.bulkQty} قطع أو أكتر واحصل على خصم ${p.bulkDiscount}%</div>` : ''}
       ${out ? `<div class="out-text">⚠️ هاي القطعة غير متوفرة حالياً بالمخزون</div>` : ''}
+
+      ${(p.colors && p.colors.length) ? `
+      <div class="variant-group">
+        <div class="vlabel">اللون</div>
+        <div class="variant-chips" id="colorChips">${p.colors.map((c,i)=>`<button class="vchip ${i===0?'sel':''}" onclick="selectVariant('colorChips', this, '${c.replace(/'/g,"\\'")}')">${c}</button>`).join('')}</div>
+      </div>` : ''}
+      ${(p.sizes && p.sizes.length) ? `
+      <div class="variant-group">
+        <div class="vlabel">المقاس</div>
+        <div class="variant-chips" id="sizeChips">${p.sizes.map((s,i)=>`<button class="vchip ${i===0?'sel':''}" onclick="selectVariant('sizeChips', this, '${s.replace(/'/g,"\\'")}')">${s}</button>`).join('')}</div>
+      </div>` : ''}
+
       ${out ? '' : `
       <div class="qty-stepper">
         <button onclick="stepQty(-1, ${p.id})">-</button>
@@ -591,7 +639,7 @@ function openDetail(id){
       </div>`}
 
       <div class="sec-head">الوصف</div>
-      <div class="detail-desc">${p.desc || 'لا يوجد وصف إضافي.'}</div>
+      ${renderDescription(p.desc)}
 
       <div class="sec-head">الشحن والتوصيل</div>
       ${out ? `<div class="out-text">غير متوفرة حالياً بالمخزون</div>` : `<div class="delivery-note">📦 التوصيل خلال 7-15 يوم عمل حسب موقعك، وشحن مجاني لكل الطلبات</div>`}
@@ -600,7 +648,7 @@ function openDetail(id){
         <div class="sec-head">منتجات مشابهة</div>
         <div class="related-row">${related.map(r => `
           <div class="product" onclick="openDetail(${r.id})">
-            <img src="${r.img || phImg(r.name)}">
+            <img src="${r.img || phImg(r.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
             <div class="pinfo">
               <div class="pname">${r.name}</div>
               <div class="pprice"><span class="cur">$</span><b>${unitPrice(r)}</b></div>
@@ -614,7 +662,7 @@ function openDetail(id){
       <button class="wish-circle ${isWished(p.id)?'on':''}" data-wish="${p.id}" onclick="toggleWishlist(${p.id})">${isWished(p.id)?'❤️':'🤍'}</button>
       ${out
         ? `<button class="buynow" style="flex:1; background:#ccc; color:#666;" disabled>غير متوفر حالياً</button>`
-        : `<button class="addcart" onclick="addToCart(${p.id}, detailQty)">أضف للسلة</button>
+        : `<button class="addcart" onclick="addToCart(${p.id}, detailQty, selectedColor, selectedSize)">أضف للسلة</button>
            <button class="buynow" onclick="orderWhatsapp(${p.id}, detailQty)">اطلب الآن عبر واتساب</button>`
       }
     </div>
@@ -634,6 +682,34 @@ function openDetail(id){
   showPage('detailPage');
 }
 
+// Selected variant is purely a UI choice the shopper makes among the admin's
+// real, entered options — it never changes price or stock, since there's no
+// per-variant data to draw that from (nothing invented).
+let selectedColor = null, selectedSize = null;
+function selectVariant(groupId, btn, value){
+  const group = document.getElementById(groupId);
+  if(!group) return;
+  group.querySelectorAll('.vchip').forEach(c=>c.classList.remove('sel'));
+  btn.classList.add('sel');
+  if(groupId === 'colorChips') selectedColor = value;
+  else selectedSize = value;
+}
+
+const DESC_CLAMP_CHARS = 220;
+function renderDescription(desc){
+  const text = desc || 'لا يوجد وصف إضافي.';
+  if(text.length <= DESC_CLAMP_CHARS) return `<div class="detail-desc">${text}</div>`;
+  return `<div class="detail-desc clamped" id="descBox">${text}</div>
+    <button class="desc-toggle" id="descToggleBtn" onclick="toggleDesc()">اقرأ المزيد ▾</button>`;
+}
+function toggleDesc(){
+  const box = document.getElementById('descBox');
+  const btn = document.getElementById('descToggleBtn');
+  if(!box) return;
+  const expanded = box.classList.toggle('clamped') === false;
+  btn.textContent = expanded ? 'عرض أقل ▴' : 'اقرأ المزيد ▾';
+}
+
 function onGalleryScroll(slideCount){
   const track = document.getElementById('galleryTrack');
   if(!track || slideCount <= 1) return;
@@ -648,11 +724,14 @@ function stepQty(d, id){
   document.getElementById('detailQtyVal').textContent = detailQty;
 }
 
-function addToCart(id, qty){
+function addToCart(id, qty, color, size){
   qty = qty || 1;
-  const existing = cart.find(c=>c.id===id);
+  // A different color/size is treated as a distinct cart line (same as any
+  // real shopping cart) so quantities don't silently merge across variants
+  // the shopper picked separately.
+  const existing = cart.find(c=>c.id===id && c.color===color && c.size===size);
   if(existing) existing.qty += qty;
-  else cart.push({id, qty});
+  else cart.push({id, qty, color: color || undefined, size: size || undefined});
   saveCart();
   flashMsg('انضافت للسلة ✓');
 }
@@ -683,38 +762,74 @@ function renderCart(){
     const lt = lineTotal(p, c.qty);
     total += lt;
     const bulkOn = p.bulkQty > 0 && p.bulkDiscount > 0 && c.qty >= p.bulkQty;
+    const variantLine = (c.color || c.size) ? `<div style="color:#888; font-size:11.5px; margin-top:1px;">${[c.color, c.size].filter(Boolean).join(' · ')}</div>` : '';
     return `<div class="cart-row">
-      <img src="${p.img || phImg(p.name)}">
+      <img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
       <div style="flex:1;">
         <div style="font-size:13px;">${p.name}</div>
+        ${variantLine}
         <div style="color:var(--red); font-weight:700;">${lt} $${bulkOn ? ' <span style="color:#1a7a3e; font-size:11px;">(خصم كمية مطبّق)</span>' : ''}</div>
       </div>
       <div class="qty">
-        <button onclick="changeQty(${p.id},-1)">-</button>
+        <button onclick="changeQty(${p.id},-1,'${(c.color||'').replace(/'/g,"\\'")}','${(c.size||'').replace(/'/g,"\\'")}')">-</button>
         <span>${c.qty}</span>
-        <button onclick="changeQty(${p.id},1)">+</button>
+        <button onclick="changeQty(${p.id},1,'${(c.color||'').replace(/'/g,"\\'")}','${(c.size||'').replace(/'/g,"\\'")}')">+</button>
       </div>
-      <button class="remove-btn" onclick="removeFromCart(${p.id})" title="إزالة">🗑️</button>
+      <button class="remove-btn" onclick="removeFromCart(${p.id},'${(c.color||'').replace(/'/g,"\\'")}','${(c.size||'').replace(/'/g,"\\'")}')" title="إزالة">🗑️</button>
     </div>`;
   }).join('');
-  document.querySelectorAll('.checkout-total').forEach(e=>e.remove());
+  document.querySelectorAll('.checkout-total, .order-summary, .cart-suggest').forEach(e=>e.remove());
+  const roundedTotal = Math.round(total*100)/100;
+  const summary = document.createElement('div');
+  summary.className = 'order-summary';
+  summary.innerHTML = `
+    <div class="srow"><span>المجموع الفرعي</span><span>${roundedTotal} $</span></div>
+    <div class="srow"><span>الشحن</span><span style="color:#1a7a3e; font-weight:700;">مجاني</span></div>
+    <div class="srow total"><span>الإجمالي</span><b>${roundedTotal} $</b></div>
+  `;
+  el.after(summary);
+
+  // Fill the rest of the cart screen with real suggestions instead of blank
+  // space — same pattern as Temu's cart page. Only products not already in
+  // the cart, real catalog data only, nothing invented.
+  const cartIds = new Set(cart.map(c=>c.id));
+  const suggestions = products.concat(zhaoProducts).filter(p => !cartIds.has(p.id)).slice(0, 10);
+  if(suggestions.length){
+    const suggest = document.createElement('div');
+    suggest.className = 'cart-suggest';
+    suggest.innerHTML = `
+      <div class="sec-head" style="margin:16px 14px 8px; border-top:none; padding-top:0;">قد يعجبك أيضاً</div>
+      <div class="related-row" style="padding:2px 14px 4px;">${suggestions.map(p => `
+        <div class="product" onclick="openDetail(${p.id})">
+          <img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
+          <div class="pinfo">
+            <div class="pname">${p.name}</div>
+            <div class="pprice"><span class="cur">$</span><b>${unitPrice(p)}</b></div>
+          </div>
+        </div>`).join('')}
+      </div>
+    `;
+    summary.after(suggest);
+  }
   const bar = document.createElement('div');
   bar.className = 'checkout-total';
-  bar.innerHTML = `<div>الإجمالي: <b>${Math.round(total*100)/100} $</b></div><button onclick="orderWhatsapp()">إتمام الطلب عبر واتساب</button>`;
+  bar.innerHTML = `<div>الإجمالي: <b>${roundedTotal} $</b></div><button onclick="orderWhatsapp()">إتمام الطلب عبر واتساب</button>`;
   document.body.appendChild(bar);
 }
 
-function changeQty(id, d){
-  const c = cart.find(x=>x.id===id);
+function changeQty(id, d, color, size){
+  color = color || undefined; size = size || undefined;
+  const c = cart.find(x=>x.id===id && (x.color||undefined)===color && (x.size||undefined)===size);
   if(!c) return;
   c.qty += d;
-  if(c.qty<=0) cart = cart.filter(x=>x.id!==id);
+  if(c.qty<=0) cart = cart.filter(x=>x!==c);
   saveCart();
   renderCart();
 }
 
-function removeFromCart(id){
-  cart = cart.filter(x=>x.id!==id);
+function removeFromCart(id, color, size){
+  color = color || undefined; size = size || undefined;
+  cart = cart.filter(x=>!(x.id===id && (x.color||undefined)===color && (x.size||undefined)===size));
   saveCart();
   renderCart();
 }
@@ -727,18 +842,20 @@ async function orderWhatsapp(singleId, singleQty){
     const p = findAnyProduct(singleId);
     const qty = singleQty || 1;
     const lt = lineTotal(p, qty);
-    lines.push(`- ${p.name} × ${qty} = ${lt} $`);
+    const variantTxt = [selectedColor, selectedSize].filter(Boolean).join(' / ');
+    lines.push(`- ${p.name}${variantTxt ? ` (${variantTxt})` : ''} × ${qty} = ${lt} $`);
     total = lt;
-    orderItems.push({name:p.name, qty, lineTotal:lt});
+    orderItems.push({name:p.name, qty, lineTotal:lt, color:selectedColor||undefined, size:selectedSize||undefined});
   } else {
     if(cart.length===0){ flashMsg('السلة فاضية'); return; }
     cart.forEach(c=>{
       const p = findAnyProduct(c.id);
       if(!p) return;
       const lt = lineTotal(p, c.qty);
-      lines.push(`- ${p.name} × ${c.qty} = ${lt} $`);
+      const variantTxt = [c.color, c.size].filter(Boolean).join(' / ');
+      lines.push(`- ${p.name}${variantTxt ? ` (${variantTxt})` : ''} × ${c.qty} = ${lt} $`);
       total += lt;
-      orderItems.push({name:p.name, qty:c.qty, lineTotal:lt});
+      orderItems.push({name:p.name, qty:c.qty, lineTotal:lt, color:c.color, size:c.size});
     });
   }
   total = Math.round(total*100)/100;
@@ -776,7 +893,7 @@ function renderAdminList(){
   if(products.length===0){ el.innerHTML = '<div class="empty">ما في قطع مضافة</div>'; return; }
   el.innerHTML = products.map(p=>`
     <div class="cart-row">
-      <img src="${p.img || phImg(p.name)}">
+      <img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
       <div style="flex:1;">
         <div style="font-size:13px;">${p.name}${p.inStock===false ? ' <span style="color:#b33;">(غير متوفر)</span>' : ''}${saleActive(p) ? ' <span style="color:var(--red);">(عرض نشط)</span>' : ''}</div>
         <div style="color:var(--red); font-weight:700;">${p.price} $ · ${p.cat}</div>
@@ -857,6 +974,8 @@ function openProductSheet(id){
     document.getElementById('prodPrice').value = p.price;
     document.getElementById('prodCat').value = p.cat;
     document.getElementById('prodDesc').value = p.desc || '';
+    document.getElementById('prodColors').value = (p.colors || []).join('، ');
+    document.getElementById('prodSizes').value = (p.sizes || []).join('، ');
     pendingImg = p.img || "";
     document.getElementById('imgPreview').src = p.img || phImg(p.name);
     pendingVideo = p.video || "";
@@ -880,6 +999,8 @@ function openProductSheet(id){
     document.getElementById('prodName').value = '';
     document.getElementById('prodPrice').value = '';
     document.getElementById('prodDesc').value = '';
+    document.getElementById('prodColors').value = '';
+    document.getElementById('prodSizes').value = '';
     document.getElementById('imgPreview').src = phImg('');
     document.getElementById('prodInStock').checked = true;
     document.getElementById('saleToggle').checked = false;
@@ -907,6 +1028,12 @@ async function saveProduct(){
   const price = parseFloat(document.getElementById('prodPrice').value);
   const cat = document.getElementById('prodCat').value;
   const desc = document.getElementById('prodDesc').value.trim();
+  // Real, admin-entered variants only — split on Arabic or Latin commas, trim,
+  // drop empties. Nothing here is invented; if the admin leaves these blank,
+  // the product simply has no variant chips on its detail page.
+  const parseVariantList = (val) => val.split(/[،,]/).map(s=>s.trim()).filter(Boolean);
+  const colors = parseVariantList(document.getElementById('prodColors').value);
+  const sizes = parseVariantList(document.getElementById('prodSizes').value);
   if(!name || !price){ flashMsg('لازم تكتب الاسم والسعر'); return; }
 
   const inStock = document.getElementById('prodInStock').checked;
@@ -924,6 +1051,7 @@ async function saveProduct(){
   if(id){
     const p = products.find(x=>x.id==id);
     p.name=name; p.price=price; p.cat=cat; p.desc=desc;
+    p.colors=colors; p.sizes=sizes;
     if(pendingImg) p.img=pendingImg;
     if(pendingVideo) p.video=pendingVideo;
     p.inStock=inStock; p.saleDiscount=saleDiscount; p.saleEndsAt=saleEndsAt;
@@ -931,7 +1059,7 @@ async function saveProduct(){
     saved = p;
   } else {
     const newId = products.length ? Math.max(...products.map(p=>p.id))+1 : 1;
-    saved = {id:newId, name, price, cat, desc, img:pendingImg, video:pendingVideo,
+    saved = {id:newId, name, price, cat, desc, colors, sizes, img:pendingImg, video:pendingVideo,
       inStock, saleDiscount, saleEndsAt, bulkQty, bulkDiscount};
     products.push(saved);
   }
