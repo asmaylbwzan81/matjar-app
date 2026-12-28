@@ -61,6 +61,12 @@
   .sortbar .spill{white-space:nowrap; font-size:12.5px; font-weight:700; color:var(--muted); padding-bottom:6px; border-bottom:2.5px solid transparent;}
   .sortbar .spill.active{color:var(--dark); border-color:var(--red);}
 
+  /* Compact header for the cart/admin tabs -- same bar height and white,
+     low-chrome look as the home app-bar, so switching tabs feels like one
+     app rather than three differently-designed screens. */
+  .simple-header{position:sticky; top:0; z-index:50; background:#fff; box-shadow:0 1px 0 var(--line); padding:12px 14px; display:flex; align-items:center;}
+  .simple-header b{font-size:15.5px; font-weight:800; color:var(--dark);}
+
   /* ---- Product grid + card ---- */
   .grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0 10px 4px;}
   .product{background:var(--card); border-radius:var(--r-card); overflow:hidden; box-shadow:var(--shadow-card); animation:fadeInUp .3s ease both;}
@@ -110,7 +116,7 @@
   .sheet input:focus, .sheet select:focus, .sheet textarea:focus{outline:none; border-color:var(--orange); background:#fff;}
   .sheet .imgpick{display:flex; align-items:center; gap:10px;}
   .sheet .imgpick img{width:72px; height:72px; object-fit:cover; border-radius:var(--r-sm); background:#eef0f2;}
-  .sheet .save-btn{margin-top:18px; width:100%; background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; border:none; padding:14px; border-radius:12px; font-size:15px; font-weight:800; box-shadow:0 6px 16px rgba(226,35,26,.3);}
+  .sheet .save-btn{margin-top:18px; width:100%; background:var(--red); color:#fff; border:none; padding:14px; border-radius:12px; font-size:15px; font-weight:800; box-shadow:0 2px 10px rgba(226,35,26,.3);}
   .sheet .close-x{position:absolute; top:16px; left:18px; font-size:20px; color:#999; background:none; border:none;}
 
   .detail-img{display:block; width:100%; height:100vw; max-height:420px; object-fit:cover; background:#eef0f2;}
@@ -126,7 +132,7 @@
   .buy-bar{position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); display:flex; padding:10px 12px; gap:10px; z-index:60; box-shadow:0 -4px 14px rgba(20,20,30,.06); padding-bottom:calc(10px + env(safe-area-inset-bottom));}
   .buy-bar button{flex:1; border:none; border-radius:12px; padding:14px; font-weight:800; font-size:14px; transition:transform .15s;}
   .buy-bar .addcart{background:#ffe8d9; color:var(--orange);}
-  .buy-bar .buynow{background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; box-shadow:0 6px 16px rgba(226,35,26,.3);}
+  .buy-bar .buynow{background:var(--red); color:#fff; box-shadow:0 2px 10px rgba(226,35,26,.3);}
 
   .cart-row{display:flex; gap:12px; padding:12px 10px; border-bottom:1px solid var(--line); align-items:center;}
   .cart-row img{width:62px; height:62px; border-radius:var(--r-sm); object-fit:cover; background:#eef0f2;}
@@ -137,7 +143,7 @@
   .page.active{display:block;}
   .checkout-total{position:fixed; bottom:56px; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:13px 14px; display:flex; justify-content:space-between; align-items:center; z-index:59;}
   .checkout-total b{color:var(--red); font-size:18px;}
-  .checkout-total button{background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; border:none; padding:12px 24px; border-radius:12px; font-weight:800; box-shadow:0 6px 16px rgba(226,35,26,.3);}
+  .checkout-total button{background:var(--red); color:#fff; border:none; padding:12px 24px; border-radius:12px; font-weight:800; box-shadow:0 2px 10px rgba(226,35,26,.3);}
 
   .countdown{background:#fff3e6; color:var(--red); font-size:12px; padding:7px 11px; border-radius:var(--r-sm); margin:9px 0; display:inline-block; font-weight:800;}
   .bulk-note{background:#eafaf0; color:#1a7a3e; font-size:12px; padding:9px 11px; border-radius:var(--r-sm); margin:9px 0; font-weight:600;}
@@ -154,7 +160,7 @@
   .switch input{opacity:0; width:0; height:0;}
   .switch .slider{position:absolute; inset:0; background:#ddd; border-radius:24px; transition:.2s; cursor:pointer;}
   .switch .slider:before{content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.2);}
-  .switch input:checked + .slider{background:linear-gradient(135deg,var(--red),var(--orange));}
+  .switch input:checked + .slider{background:var(--red);}
   .switch input:checked + .slider:before{transform:translateX(-18px);}
 
   .order-row{padding:11px 10px; border-bottom:1px solid var(--line); font-size:13px;}
@@ -240,14 +246,14 @@
 
 <!-- CART PAGE -->
 <div class="page" id="cartPage">
-  <header style="position:static;"><div class="header-top"><b style="font-size:16px">سلة الشراء</b></div></header>
+  <div class="simple-header"><b>سلة الشراء</b></div>
   <div id="cartList"></div>
   <div style="height:120px"></div>
 </div>
 
 <!-- ADMIN / ADD PRODUCT -->
 <div class="page" id="adminPage">
-  <header style="position:static;"><div class="header-top"><b style="font-size:16px">إدارة المحل (لك وحدك)</b></div></header>
+  <div class="simple-header"><b>إدارة المحل (لك وحدك)</b></div>
   <div style="display:flex; border-bottom:1px solid #eee;">
     <div id="adminTabProducts" style="flex:1; text-align:center; padding:10px; font-weight:700; border-bottom:2px solid var(--red);" onclick="switchAdminTab('products')">القطع</div>
     <div id="adminTabOrders" style="flex:1; text-align:center; padding:10px; color:#888;" onclick="switchAdminTab('orders')">سجل الطلبات</div>
@@ -661,7 +667,7 @@ function openDetail(id){
         <div class="sec-head">منتجات مشابهة</div>
         <div class="related-row">${related.map(r => `
           <div class="product" onclick="openDetail(${r.id})">
-            <img src="${r.img || phImg(r.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
+            <div class="imgwrap"><img src="${r.img || phImg(r.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}></div>
             <div class="pinfo">
               <div class="pname">${r.name}</div>
               <div class="pprice"><span class="cur">$</span><b>${unitPrice(r)}</b></div>
@@ -814,7 +820,7 @@ function renderCart(){
       <div class="sec-head" style="margin:16px 14px 8px; border-top:none; padding-top:0;">قد يعجبك أيضاً</div>
       <div class="related-row" style="padding:2px 14px 4px;">${suggestions.map(p => `
         <div class="product" onclick="openDetail(${p.id})">
-          <img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}>
+          <div class="imgwrap"><img src="${p.img || phImg(p.name)}" loading="lazy" decoding="async" ${IMG_FALLBACK_ATTR}></div>
           <div class="pinfo">
             <div class="pname">${p.name}</div>
             <div class="pprice"><span class="cur">$</span><b>${unitPrice(p)}</b></div>
@@ -1092,6 +1098,13 @@ function showPage(pageId, tabEl){
     const t = document.querySelector(`.tab[data-tab="${pageId}"]`);
     if(t) t.classList.add('active');
   }
+  // The checkout bar is appended directly to <body> (so it can float above
+  // everything on the cart page), which means it isn't inside the cart
+  // page's own .page element and never got hidden when leaving the cart --
+  // it used to stay pinned to the bottom of every other page, stacked right
+  // over the admin "add product" button. Clear it whenever we're not on the
+  // cart page; renderCart() re-adds it the next time the cart is opened.
+  if(pageId !== 'cartPage') document.querySelectorAll('.checkout-total').forEach(e=>e.remove());
   if(pageId==='cartPage') renderCart();
   if(pageId==='adminPage') renderAdminList();
   // The product detail page has its own sticky bottom bar (wishlist / add-to-cart /
@@ -1100,6 +1113,12 @@ function showPage(pageId, tabEl){
   // swallows taps on the buy-bar buttons underneath it.
   const tabbarEl = document.querySelector('.tabbar');
   if(tabbarEl) tabbarEl.style.display = (pageId === 'detailPage') ? 'none' : 'flex';
+  // The search + category-nav bar is home-screen chrome (search and browse-by-
+  // category only make sense while looking at the product grid). It used to
+  // stay on screen on every page, wasting ~75px above the cart/admin/detail
+  // page's own header on every tab. Only the home page shows it now.
+  const mainHeaderEl = document.querySelector('body > header');
+  if(mainHeaderEl) mainHeaderEl.style.display = (pageId === 'homePage') ? 'block' : 'none';
   // The floating "+" FAB is the admin add-product shortcut — it has no place
   // floating over the customer's cart/checkout bar or the product detail buy-bar,
   // where it used to sit on top of the "Complete order" text. Only show it on
