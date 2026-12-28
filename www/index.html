@@ -97,7 +97,7 @@
   .sheet .save-btn{margin-top:18px; width:100%; background:linear-gradient(135deg,var(--red),var(--orange)); color:#fff; border:none; padding:14px; border-radius:12px; font-size:15px; font-weight:800; box-shadow:0 6px 16px rgba(226,35,26,.3);}
   .sheet .close-x{position:absolute; top:16px; left:18px; font-size:20px; color:#999; background:none; border:none;}
 
-  .detail-img{width:100%; aspect-ratio:1/1; object-fit:cover; background:#eef0f2;}
+  .detail-img{display:block; width:100%; height:100vw; max-height:420px; object-fit:cover; background:#eef0f2;}
   .detail-body{padding:16px; border-radius:18px 18px 0 0; background:#fff; position:relative; margin-top:-16px;}
   .detail-price{color:var(--red); font-size:25px; font-weight:800;}
   .detail-name{font-size:16px; margin:9px 0; font-weight:700; line-height:1.4;}
@@ -843,6 +843,24 @@ function showPage(pageId, tabEl){
   if(pageId==='cartPage') renderCart();
   if(pageId==='adminPage') renderAdminList();
   window.scrollTo(0,0);
+}
+
+// ---- Hardware back button (Android) ----
+// Without this, Capacitor's default behavior is to close the whole app
+// whenever the hardware back button is pressed, since this is a single-page
+// app with no real browser history. Instead: close an open sheet first,
+// then go back to the home page from any other page, and only exit the
+// app if already on the home page. Guarded so it's a no-op outside the
+// native Android app (plain browser, or the jsdom test environment).
+if(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()){
+  const { App } = window.Capacitor.Plugins;
+  App.addListener('backButton', () => {
+    const overlay = document.getElementById('sheetOverlay');
+    if(overlay && overlay.classList.contains('show')){ closeSheet(); return; }
+    const active = document.querySelector('.page.active');
+    if(active && active.id !== 'homePage'){ showPage('homePage'); return; }
+    App.exitApp();
+  });
 }
 
 initStorage();
